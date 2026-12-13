@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NavaSettings · OpenNava</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="loader.css">
+</head>
+<body data-page="overview">
+  <header class="studio-header settings-header" hidden>
+    <div class="studio-title">
+      <h1>NavaSettings</h1>
+      <span class="project-name">OpenNava</span>
+    </div>
+    <div class="header-actions">
+      <span class="status" role="status">Lokale Vorschau</span>
+      <button class="publish-button" disabled>Auf TV übernehmen</button>
+    </div>
+  </header>
+  <div id="settings-loading">
+    <div class="tv-loader">
+      <div class="loader-tv" aria-hidden="true">
+        <div class="loader-frame">
+          <div class="loader-screen">
+            <div class="loader-brand">
+              <span class="nava-mark"><i></i><i></i><i></i><i></i></span>
+              OpenNava
+            </div>
+          </div>
+        </div>
+        <svg class="loader-feet" viewBox="0 0 400 14">
+          <path d="M20 0h12L10 14H0ZM380 0h-12l22 14h10Z"/>
+        </svg>
+      </div>
+      <div class="loader-copy">
+        <strong>TV-Einstellungen</strong>
+        <p id="loading-message" role="status">NavaSettings wird vorbereitet …</p>
+        <div class="loader-bar" aria-hidden="true"><i></i></div>
+        <p id="loading-error" role="alert" hidden></p>
+        <button id="settings-retry" class="settings-primary" hidden>Erneut versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div id="settings-shell" class="settings-shell" hidden>
+    <nav class="settings-nav" aria-label="NavaSettings">
+      <button data-page-target="overview" aria-current="page" title="Übersicht"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span><span class="nav-label">Übersicht</span></button>
+      <button data-page-target="appearance" title="Darstellung"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1.7A3.4 3.4 0 0 0 21 11a9 9 0 0 0-9-8Z"/><circle cx="7.2" cy="10.8" r=".75"/><circle cx="10" cy="7" r=".75"/><circle cx="15" cy="7.8" r=".75"/></svg></span><span class="nav-label">Darstellung</span></button>
+      <button data-page-target="controls" title="Bedienung"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6m0 4v8M12 3v11m0 4v3M19 3v3m0 4v11"/><path d="M2 9h6v4H2zm7 5h6v4H9zm7-8h6v4h-6z"/></svg></span><span class="nav-label">Bedienung</span></button>
+      <button data-page-target="devices" title="Verbindung & Geräte"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span class="nav-label">Verbindung & Geräte</span></button>
+      <button data-page-target="editor" title="Layout-Editor"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-label">Layout-Editor</span></button>
+    </nav>
+    <main class="settings-content">
+      <section id="page-overview" data-page="overview" class="settings-page">
+        <div class="page-heading"><h2>Übersicht</h2><p>Deine OpenNava-Einstellungen und dein lokaler Entwurf.</p></div>
+        <div class="draft-summary settings-panel">
+          <div class="draft-summary-title"><span class="summary-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div><h3>Dieser Computer</h3><p>Lokale Vorschau</p></div></div>
+          <dl><div><dt>Elemente</dt><dd id="overview-elements">—</dd></div><div><dt>Revision</dt><dd id="overview-revision">—</dd></div></dl>
+        </div>
+        <div class="overview-links">
+          <button data-page-target="appearance"><span class="link-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1.7A3.4 3.4 0 0 0 21 11a9 9 0 0 0-9-8Z"/><circle cx="7.2" cy="10.8" r=".75"/><circle cx="10" cy="7" r=".75"/><circle cx="15" cy="7.8" r=".75"/></svg></span><span><strong>Darstellung</strong><small>Akzent, Beschriftungen und Hintergrund</small></span><i aria-hidden="true">→</i></button>
+          <button data-page-target="controls"><span class="link-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6m0 4v8M12 3v11m0 4v3M19 3v3m0 4v11"/><path d="M2 9h6v4H2zm7 5h6v4H9zm7-8h6v4h-6z"/></svg></span><span><strong>Bedienung</strong><small>Raster, Tastatur und Bewegung</small></span><i aria-hidden="true">→</i></button>
+          <button data-page-target="editor"><span class="link-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><strong>Layout bearbeiten</strong><small>Kacheln, Widgets, Links und Logos anordnen</small></span><i aria-hidden="true">→</i></button>
+          <button data-page-target="devices"><span class="link-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span><strong>Verbindung & Geräte</strong><small>Verbindungsstatus und MCP-Freigabe</small></span><i aria-hidden="true">→</i></button>
+        </div>
+        <p class="settings-footnote">Deine Änderungen werden auf diesem Computer gespeichert.</p>
+      </section>
+      <section id="page-appearance" data-page="appearance" class="settings-page" hidden>
+        <div class="page-heading"><h2>Darstellung</h2><p>Das Aussehen deiner OpenNava-Vorschau anpassen.</p></div>
+        <div class="appearance-layout">
+          <form data-settings-form="appearance" class="settings-panel settings-form">
+            <label class="settings-field" for="settings-accent"><span>Akzentfarbe</span><select id="settings-accent"><option value="lavender">Lavendel</option><option value="mint">Minze</option><option value="blue">Blau</option></select></label>
+            <label class="settings-field" for="settings-labelSize"><span>Kachelbeschriftung</span><select id="settings-labelSize"><option value="24">Klein · 24 px</option><option value="28">Standard · 28 px</option><option value="32">Groß · 32 px</option></select></label>
+            <label class="settings-field range-field" for="settings-backgroundDim"><span>Hintergrund abdunkeln</span><input id="settings-backgroundDim" type="range" min="0" max="40" step="1" value="0"><span class="range-labels"><small>Original</small><small>Dunkler</small></span></label>
+            <div class="settings-form-actions"><button class="settings-primary" type="submit">Darstellung speichern</button></div>
+          </form>
+          <div class="preview-panel settings-panel"><div class="preview-heading"><h3>Vorschau</h3><span>1280 × 720</span></div><div id="appearance-preview" class="mini-viewport" aria-label="Vorschau der Darstellung"></div></div>
+        </div>
+      </section>
+      <section id="page-controls" data-page="controls" class="settings-page" hidden>
+        <div class="page-heading"><h2>Bedienung</h2><p>Den Layout-Editor an deine Arbeitsweise anpassen.</p></div>
+        <form data-settings-form="controls" class="settings-panel settings-form controls-form">
+          <label class="settings-row" for="settings-snap"><span><strong>Am Raster ausrichten</strong><small>Schrittweite beim Ziehen. Kacheln belegen immer ganze TV-Felder.</small></span><select id="settings-snap"><option value="0">Aus</option><option value="8">8 px</option><option value="16">16 px</option></select></label>
+          <label class="settings-row" for="settings-keyboardStep"><span><strong>Tastaturschritt</strong><small>Im festen TV-Raster bewegen die Pfeiltasten Kacheln immer um ein Feld.</small></span><select id="settings-keyboardStep"><option value="1">1 px</option><option value="8">8 px</option><option value="16">16 px</option></select></label>
+          <label class="settings-row toggle-row"><span><strong>Hilfslinien anzeigen</strong><small>Raster auf der Arbeitsfläche sichtbar machen.</small></span><span class="setting-switch"><input id="settings-showGuides" type="checkbox"><span aria-hidden="true"></span></span></label>
+          <label class="settings-row toggle-row"><span><strong>Bewegung reduzieren</strong><small>Übergänge im Editor verkürzen.</small></span><span class="setting-switch"><input id="settings-reduceMotion" type="checkbox"><span aria-hidden="true"></span></span></label>
+          <div class="settings-form-actions"><button class="settings-primary" type="submit">Bedienung speichern</button><button type="button" id="settings-reset">Einstellungen zurücksetzen</button></div>
+        </form>
+      </section>
+      <section id="page-devices" data-page="devices" class="settings-page" hidden>
+        <div class="page-heading"><h2>Verbindung & Geräte</h2><p>Verbindungsstatus und Zugriff auf deinen lokalen Entwurf.</p></div>
+        <div class="settings-panel connection-panel">
+          <h3>Geräte</h3>
+          <div class="device-row"><span class="device-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div><strong>Dieser Computer</strong><small>Lokale Vorschau</small></div><span class="device-state active-state">Aktiv lokal</span></div>
+          <div class="device-row"><span class="device-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div><strong>Fernseher</strong><small>Kein TV verbunden</small></div><span class="device-state">Nicht verbunden</span></div>
+          <p class="connection-note"></p>
+        </div>
+        <div class="settings-panel access-panel"><h3>KI-Zugriff über Luna MCP</h3><p>Erlaube verbundenen KI-Agenten, das lokale Layout und die Einstellungen zu bearbeiten.</p><label class="settings-row toggle-row mcp-permission"><span><strong>Lokale Änderungen erlauben</strong><small>Gilt für den Entwurf auf diesem Computer.</small></span><span class="setting-switch"><input type="checkbox" id="allow" disabled aria-label="MCP darf lokales Layout und Einstellungen bearbeiten"><span aria-hidden="true"></span></span></label></div>
+      </section>
+      <section id="page-editor" data-page="editor" class="editor-page" hidden>
+        <div class="ed">
+          <div id="studio-loader" hidden></div>
+          <!-- Shown until a television is paired and answers. -->
+          <div class="tv-gate" id="tv-gate" hidden>
+            <div class="gate-card">
+              <div class="gate-tv" aria-hidden="true"><svg viewBox="0 0 64 48"><rect x="4" y="4" width="56" height="34" rx="5"/><path d="M22 45h20M32 38v7"/><path class="gate-x" d="m26 15 12 12m0-12L26 27"/></svg></div>
+              <h2 id="gate-title">Kein Fernseher verbunden</h2>
+              <p id="gate-text">Möchtest du einen Fernseher verbinden?</p>
+              <form id="pair-form" class="pair-form" hidden>
+                <ol class="pair-steps">
+                  <li>Öffne OpenNava auf dem Fernseher: <b>Einstellungen › Luna-Browser koppeln</b>.</li>
+                  <li>Gib die Adresse und den sechsstelligen Code ein, die dort stehen.</li>
+                </ol>
+                <p class="pair-warning">Beim erneuten Koppeln ersetzt OpenNava die bisherige Verbindung und kann das TV-Layout zurücksetzen.</p>
+                <label>Adresse des Fernsehers<input id="pair-address" inputmode="decimal" autocomplete="off" placeholder="z. B. 192.168.178.40" required></label>
+                <label>Code vom Fernseher<input id="pair-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></label>
+                <p class="pair-error" id="pair-error" role="alert"></p>
+                <button type="submit" class="primary" id="pair-submit">Verbinden</button>
+              </form>
+              <div class="gate-actions" id="gate-actions">
+                <button class="primary" id="gate-connect">Fernseher verbinden</button>
+                <button id="gate-retry" hidden>Erneut versuchen</button>
+                <button id="gate-unpair" class="quiet" hidden>Anderen Fernseher verbinden</button>
+              </div>
+              <p class="gate-note" id="gate-note"></p>
+            </div>
+          </div>
+
+          <div class="studio" id="studio" hidden>
+            <div class="ed-bar" role="toolbar" aria-label="Seiten und Werkzeuge">
+              <nav class="page-tabs" id="page-tabs" aria-label="Seiten"></nav>
+              <div class="ed-spacer"></div>
+              <button id="undo" class="icon" disabled title="Rückgängig (⌘Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+              <button id="redo" class="icon" disabled title="Wiederholen (⇧⌘Z)" aria-label="Wiederholen"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+              <button id="restore" title="Startbildschirm und Menü wie bei OpenNava ab Werk"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Standard wiederherstellen</span></button>
+            </div>
+            <div class="workspace">
+              <aside class="add-panel" aria-label="Hinzufügen">
+                <h2>Hinzufügen</h2>
+                <p class="hint">Anklicken oder in ein freies Feld ziehen.</p>
+                <h3>Apps</h3>
+                <div class="app-grid" id="app-grid"></div>
+                <h3>Mediatheken</h3>
+                <div class="app-grid" id="library-grid"></div>
+                <h3>Kacheln</h3>
+                <div class="block-list" id="block-list"></div>
+              </aside>
+              <div class="stage">
+                <div class="tv-frame">
+                  <div class="viewport">
+                    <div class="scene" aria-label="Fernseher-Ansicht"></div>
+                  </div>
+                </div>
+                <div class="legend">
+                  <span><i class="lg-edit"></i>Bearbeitbar</span>
+                  <span><i class="lg-free"></i>Freies Feld</span>
+                  <span><i class="lg-lock"></i>Kommt vom Fernseher</span>
+                  <span class="gestures">Doppelklick öffnet · Rechtsklick für Optionen · Wischen wechselt die Seite</span>
+                </div>
+              </div>
+              <aside class="props" id="props" aria-label="Eigenschaften"></aside>
+            </div>
+          </div>
+        </div>
+        <div class="ctx" id="ctx" role="menu" hidden></div>
+        <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <template id="native-tiles">
+          <div class="tile live"><i class="tv"><b></b></i><span>Live-TV</span></div>
+          <div class="tile library"><i class="logos"><img src="ard-logo.png" alt=""><img src="zdf-logo.png" alt=""><img src="arte-logo.png" alt=""></i><span>Mediatheken</span></div>
+          <div class="tile youtube"><i class="yt"><b></b></i><span>YouTube</span></div>
+        </template>
+      </section>
+      <p id="settings-save-status" class="settings-save-status" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+  <script src="brands.js" defer></script>
+  <script src="editor.js" defer></script>
+  <script src="settings.js" defer></script>
+</body>
+</html>

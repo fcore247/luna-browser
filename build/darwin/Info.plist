@@ -32,6 +32,8 @@
         <key>SUShowReleaseNotes</key><false/>
         <key>NSAppTransportSecurity</key>
         <dict><key>NSAllowsArbitraryLoadsInWebContent</key><true/></dict>
+        <key>NSLocalNetworkUsageDescription</key>
+        <string>Luna verbindet sich mit deinem OpenNava-Fernseher, um die Vorschau zu laden und dein Layout zu übertragen.</string>
         <key>NSAppleEventsUsageDescription</key>
         <string>Das Spotify-Widget steuert Spotify über AppleScript (Titel anzeigen, Wiedergabe, Lautstärke).</string>
         <key>NSHighResolutionCapable</key>

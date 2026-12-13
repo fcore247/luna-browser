@@ -65,6 +65,17 @@ Schalter, grün für an, rot für aus.
 <img src="docs/assets/befehle.png" width="780" alt="Die Befehlsseite mit Karten, die jeden Befehl zum Anschauen erklären">
 </div>
 
+### OpenNava Studio
+
+Mit `luna:studio` oder `tele open` öffnest du die TV-Einstellungen im Browser.
+Wähle **Verbindung & Geräte** und gib die IP-Adresse und den sechsstelligen Code
+deines OpenNava-Fernsehers ein. Der Layout-Editor braucht eine kompatible
+OpenNava-Version im selben Heimnetz. Erneutes Koppeln kann das bisherige
+TV-Layout zurücksetzen. Nutze dafür ein vertrauenswürdiges Netzwerk.
+Im Editor kannst du Kacheln, Menüs und eigene Seiten bearbeiten. Erst **Auf TV
+übernehmen** überträgt deinen Entwurf. MCP-Schreibzugriff kannst du separat
+unter **Verbindung & Geräte** freigeben.
+
 ### ✍️ Mausgesten
 Linke Maustaste halten und einen Buchstaben in die Luft malen. Ein **S** macht einen Screenshot, der
 wie ein Sofortbild aus einer alten Kamera in die Ecke fliegt. Ein Kreis öffnet deinen Notizzettel

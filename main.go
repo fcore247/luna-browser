@@ -133,8 +133,13 @@ func main() {
 		}
 	}
 	app := NewApp()
+	studio, err := studioBackend()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return
+	}
 	width, height := platformWindowSize()
-	err := wails.Run(&options.App{
+	err = wails.Run(&options.App{
 		Title:     platformTitle(),
 		Frameless: runtime.GOOS == "windows",
 		// WebView2 must have a visible parent before Windows can focus its
@@ -154,7 +159,7 @@ func main() {
 			}
 		},
 		OnShutdown: app.shutdown,
-		Bind:       []interface{}{app},
+		Bind:       []interface{}{app, studio},
 		Menu:       buildMenu(app),
 		Mac:        &mac.Options{TitleBar: mac.TitleBarHiddenInset()},
 	})

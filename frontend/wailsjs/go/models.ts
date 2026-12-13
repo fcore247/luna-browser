@@ -308,6 +308,34 @@ export namespace extensions {
 
 export namespace main {
 
+	export class NavaSettings {
+	    version: number;
+	    revision: number;
+	    accent: string;
+	    labelSize: number;
+	    backgroundDim: number;
+	    snap: number;
+	    keyboardStep: number;
+	    reduceMotion: boolean;
+	    showGuides: boolean;
+
+	    static createFrom(source: any = {}) {
+	        return new NavaSettings(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.version = source["version"];
+	        this.revision = source["revision"];
+	        this.accent = source["accent"];
+	        this.labelSize = source["labelSize"];
+	        this.backgroundDim = source["backgroundDim"];
+	        this.snap = source["snap"];
+	        this.keyboardStep = source["keyboardStep"];
+	        this.reduceMotion = source["reduceMotion"];
+	        this.showGuides = source["showGuides"];
+	    }
+	}
 	export class StorePage {
 	    id: string;
 	    url: string;
@@ -329,6 +357,246 @@ export namespace main {
 	        this.icon = source["icon"];
 	        this.screenshots = source["screenshots"];
 	    }
+	}
+	export class StudioLibrary {
+	    id: string;
+	    name: string;
+	    url: string;
+	    color?: string;
+
+	    static createFrom(source: any = {}) {
+	        return new StudioLibrary(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.name = source["name"];
+	        this.url = source["url"];
+	        this.color = source["color"];
+	    }
+	}
+	export class StudioPage {
+	    id: string;
+	    title: string;
+	    items: StudioItem[];
+
+	    static createFrom(source: any = {}) {
+	        return new StudioPage(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.title = source["title"];
+	        this.items = this.convertValues(source["items"], StudioItem);
+	    }
+
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	export class StudioMenuEntry {
+	    id: string;
+	    label: string;
+	    icon?: string;
+	    action?: string;
+	    target?: string;
+	    children?: StudioMenuEntry[];
+
+	    static createFrom(source: any = {}) {
+	        return new StudioMenuEntry(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.label = source["label"];
+	        this.icon = source["icon"];
+	        this.action = source["action"];
+	        this.target = source["target"];
+	        this.children = this.convertValues(source["children"], StudioMenuEntry);
+	    }
+
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	export class StudioItem {
+	    id: string;
+	    kind: string;
+	    label: string;
+	    x: number;
+	    y: number;
+	    w: number;
+	    h: number;
+	    url?: string;
+	    logo?: string;
+	    color?: string;
+	    color2?: string;
+	    textColor?: string;
+	    radius?: number;
+	    opacity?: number;
+	    fontSize?: number;
+	    image?: string;
+	    hidden?: boolean;
+	    action?: string;
+	    target?: string;
+
+	    static createFrom(source: any = {}) {
+	        return new StudioItem(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.kind = source["kind"];
+	        this.label = source["label"];
+	        this.x = source["x"];
+	        this.y = source["y"];
+	        this.w = source["w"];
+	        this.h = source["h"];
+	        this.url = source["url"];
+	        this.logo = source["logo"];
+	        this.color = source["color"];
+	        this.color2 = source["color2"];
+	        this.textColor = source["textColor"];
+	        this.radius = source["radius"];
+	        this.opacity = source["opacity"];
+	        this.fontSize = source["fontSize"];
+	        this.image = source["image"];
+	        this.hidden = source["hidden"];
+	        this.action = source["action"];
+	        this.target = source["target"];
+	    }
+	}
+	export class StudioDraft {
+	    version: number;
+	    revision: number;
+	    items: StudioItem[];
+	    menu: StudioMenuEntry[];
+	    pages?: StudioPage[];
+	    libraries?: StudioLibrary[];
+
+	    static createFrom(source: any = {}) {
+	        return new StudioDraft(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.version = source["version"];
+	        this.revision = source["revision"];
+	        this.items = this.convertValues(source["items"], StudioItem);
+	        this.menu = this.convertValues(source["menu"], StudioMenuEntry);
+	        this.pages = this.convertValues(source["pages"], StudioPage);
+	        this.libraries = this.convertValues(source["libraries"], StudioLibrary);
+	    }
+
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+
+
+
+
+	export class TVStatus {
+	    paired: boolean;
+	    address: string;
+	    device: string;
+	    reachable: boolean;
+
+	    static createFrom(source: any = {}) {
+	        return new TVStatus(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.paired = source["paired"];
+	        this.address = source["address"];
+	        this.device = source["device"];
+	        this.reachable = source["reachable"];
+	    }
+	}
+	export class TVSync {
+	    draft: StudioDraft;
+	    screens: Record<string, string>;
+	    phoneApps: string[];
+	    adopted: boolean;
+	    dirty: boolean;
+
+	    static createFrom(source: any = {}) {
+	        return new TVSync(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.draft = this.convertValues(source["draft"], StudioDraft);
+	        this.screens = source["screens"];
+	        this.phoneApps = source["phoneApps"];
+	        this.adopted = source["adopted"];
+	        this.dirty = source["dirty"];
+	    }
+
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
 	}
 	export class VaultFillResult {
 	    filled: boolean;
