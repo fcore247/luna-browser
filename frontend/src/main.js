@@ -277,7 +277,14 @@ function adoptPopup(id) {
   activate(id);
 }
 /* ---------- Navigation: Startseite · Suche · Web ---------- */
+function studioCommand(input) {
+  return /^(?:open\s+tele|tele\s+open|luna:studio)$/i.test(String(input).trim());
+}
 function visit(t, input, options = {}) {
+  if (studioCommand(input)) {
+    openInternalPage(t, 'studio');
+    return;
+  }
   if (monitorCommand(input) && commandOn('watch')) {
     closeSugg();
     cmdUI.openDrop('monitors');
@@ -296,7 +303,7 @@ function visit(t, input, options = {}) {
     return;
   }
   if (/^chat:?$/i.test(String(input).trim()) && (commandOn('chat') || /:$/.test(String(input)))) {
-    openChatPage(t);
+    openInternalPage(t);
     return;
   }
   if (String(input).startsWith('spotify-search:')) {
@@ -324,17 +331,17 @@ function visit(t, input, options = {}) {
   if (r.q !== undefined) openSearch(t, r.q, 0);
   else openWeb(t, r.url);
 }
-function openChatPage(t) {
+function openInternalPage(t, mode = 'chat') {
   clearTimeout(quickT);
   closeSugg();
   $('#url').blur();
   t.under = t.mode === 'web' && t.native;
-  t.mode = 'chat';
+  t.mode = mode;
   t.fwdWeb = false;
   t.fwdSearch = false;
   t.cameFromSearch = false;
-  t.url = 'chat:';
-  t.title = 'Luna Chat';
+  t.url = mode === 'studio' ? 'luna:studio' : 'chat:';
+  t.title = mode === 'studio' ? 'OpenNava' : 'Luna Chat';
   t.icon = '';
   t.loading = false;
   t.sLoading = false;
@@ -344,6 +351,7 @@ function openChatPage(t) {
   if (t.id === S.active) {
     nativeShow(-1);
     renderAll();
+    if (mode === 'studio') $('#studioView').contentWindow?.navaSettings?.open('overview');
   }
   saveSession();
 }
@@ -357,7 +365,7 @@ function openWeb(t, url) {
       t.native = false;
     }
   } // frische Verlaufskette: Zurück führt zur Suche
-  else if (t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat')
+  else if (t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat' || t.mode === 'studio')
     t.cameFromSearch = false;
   t.sTok++;
   t.sLoading = false;
@@ -387,7 +395,8 @@ function openSearch(t, q, page = 0, opts = {}) {
   if (!q && opts.provider !== 'spotify') return;
   if (t.id === S.active && !opts.preserveInput) $('#url').blur();
   if (t.mode === 'web' && t.native) t.under = true; // Webseite bleibt (verborgen) darunter, Zurück kehrt zu ihr zurück
-  if (t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat') t.under = false;
+  if (t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat' || t.mode === 'studio')
+    t.under = false;
   if (!opts.noPush) {
     if (t.mode !== 'search') {
       t.sHist = [];
@@ -558,7 +567,9 @@ async function loadEntry(t, force) {
   }
 }
 const canBack = (t) =>
-  t.mode === 'web' ? t.back || t.cameFromSearch : t.mode === 'search' || t.mode === 'chat'; // start/settings: nichts davor
+  t.mode === 'web'
+    ? t.back || t.cameFromSearch
+    : t.mode === 'search' || t.mode === 'chat' || t.mode === 'studio'; // start/settings: nichts davor
 const canFwd = (t) =>
   t.mode === 'web'
     ? t.fwd || t.fwdSearch
@@ -583,7 +594,7 @@ function showSearchMode(t) {
   loadEntry(t);
 }
 function goBack(t) {
-  if (t.mode === 'chat') {
+  if (t.mode === 'chat' || t.mode === 'studio') {
     if (t.under) showWeb(t);
     else {
       t.mode = 'start';
@@ -922,7 +933,7 @@ function renderToolbar() {
   $('#bReload').innerHTML = t.loading ? ICON.stop : ICON.reload;
   $('#bReload').classList.toggle(
     'off',
-    t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat',
+    t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat' || t.mode === 'studio',
   );
   const input = $('#url');
   if (document.activeElement !== input)
@@ -954,7 +965,7 @@ function renderToolbar() {
   $('#bStar').innerHTML = bm ? ICON.starOn : ICON.star;
   $('#bStar').classList.toggle(
     'off',
-    t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat',
+    t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat' || t.mode === 'studio',
   );
   $('#bSide').classList.toggle('on', S.side);
   const p = $('#progress div');
@@ -1206,7 +1217,7 @@ function syncSharedBackground() {
     delete page.dataset.backgroundTone;
   // Internal Luna pages share one player. Native websites do not need a background.
   sharedBackground.hidden = !(
-    custom ? ['start', 'search', 'settings', 'chat'] : ['settings']
+    custom ? ['start', 'search', 'settings', 'chat', 'studio'] : ['settings', 'studio']
   ).includes(cur()?.mode);
   page.classList.toggle('has-personal-background', custom);
 }
@@ -1266,11 +1277,14 @@ function paintAll() {
   renderSettingsView();
   syncSharedBackground();
   chatUI.show(cur()?.mode === 'chat');
+  const studio = $('#studioView');
+  studio.hidden = cur()?.mode !== 'studio';
+  if (!studio.hidden && !studio.hasAttribute('src')) studio.src = '/tele/index.html';
   renderSide();
   updateFrame();
 }
 // Andere interne Seiten können weich überblenden. Suchergebnisse belegen sofort die ganze Seitenfläche.
-const LUNA_PAGES = new Set(['start', 'search', 'settings', 'chat']);
+const LUNA_PAGES = new Set(['start', 'search', 'settings', 'chat', 'studio']);
 let lastPaint = { id: null, mode: null };
 let pageTransition = null;
 function renderAll() {
@@ -1682,11 +1696,22 @@ function armQuickSite(input, ev) {
     visit(cur(), target);
   }, 350);
 }
-// Capture before the music search handlers so explicit tab commands work in every mode.
+// Capture before music search so explicit Studio and tab commands work in every mode.
 document.addEventListener(
   'input',
   (ev) => {
-    if (ev.target !== url || !commandOn('tab') || !/^\s*tab(?:\s|$)/i.test(url.value)) return;
+    if (ev.target !== url) return;
+    if (
+      !ev.isComposing &&
+      (!ev.inputType || ev.inputType.startsWith('insert')) &&
+      studioCommand(url.value)
+    ) {
+      ev.stopImmediatePropagation();
+      url._spotifySearch?.setMode(false);
+      openInternalPage(cur(), 'studio');
+      return;
+    }
+    if (!commandOn('tab') || !/^\s*tab(?:\s|$)/i.test(url.value)) return;
     url._spotifySearch?.setMode(false);
     clearTimeout(quickT);
     closeSugg();
@@ -2446,7 +2471,15 @@ function setZoom(f) {
 }
 async function toggleBookmark() {
   const t = cur();
-  if (!t || t.mode === 'start' || t.mode === 'settings' || t.mode === 'chat' || !t.url) return;
+  if (
+    !t ||
+    t.mode === 'start' ||
+    t.mode === 'settings' ||
+    t.mode === 'chat' ||
+    t.mode === 'studio' ||
+    !t.url
+  )
+    return;
   const on = !isBookmarked(t.url);
   S.bookmarks = await api.setBookmark(
     t.url,

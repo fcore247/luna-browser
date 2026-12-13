@@ -406,6 +406,14 @@ export function SpotifyState() {
   return window['go']['main']['App']['SpotifyState']();
 }
 
+export function StudioFetchPicture(arg1) {
+  return window['go']['main']['App']['StudioFetchPicture'](arg1);
+}
+
+export function StudioPickPicture() {
+  return window['go']['main']['App']['StudioPickPicture']();
+}
+
 export function UpdateStatus() {
   return window['go']['main']['App']['UpdateStatus']();
 }

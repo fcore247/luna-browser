@@ -215,6 +215,10 @@ export function SpotifySearch(arg1:string):Promise<spotifyapi.Results>;
 
 export function SpotifyState():Promise<spotify.State>;
 
+export function StudioFetchPicture(arg1:string):Promise<string>;
+
+export function StudioPickPicture():Promise<string>;
+
 export function UpdateStatus():Promise<Record<string, any>>;
 
 export function VaultAll():Promise<Array<vault.Entry>>;

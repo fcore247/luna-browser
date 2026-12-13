@@ -2,6 +2,15 @@
 
 Luna Browser 1.3.1 adds English and German interfaces, Tavily search and refreshed setup controls.
 
+## OpenNava Studio
+
+Type `luna:studio` or `tele open` in the address bar. The layout editor requires
+a compatible OpenNava TV on the same trusted home network. Open **Verbindung &
+Geräte** and enter the TV address and six-digit code. Pairing again may reset
+the existing TV layout. Edit tiles, menus and pages, then choose **Auf TV
+übernehmen** to send your draft. Studio currently uses German labels.
+MCP write access requires separate local permission.
+
 ## Choose your language
 
 The first setup screen asks **Choose your language** in English. Choose **English** or

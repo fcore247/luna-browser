@@ -103,6 +103,62 @@ func (a *App) mcpUI(ctx context.Context, name string, args map[string]any) (any,
 }
 func (a *App) mcpDispatch(ctx context.Context, name string, args map[string]any) (any, error) {
 	switch name {
+	case "opennava_settings_get", "opennava_settings_update":
+		backend, err := studioBackend()
+		if err != nil {
+			return nil, err
+		}
+		if name == "opennava_settings_get" {
+			return backend.GetSettings()
+		}
+		raw, err := json.Marshal(args)
+		if err != nil {
+			return nil, err
+		}
+		var settings NavaSettings
+		if err = json.Unmarshal(raw, &settings); err != nil {
+			return nil, err
+		}
+		return backend.applySettings(settings.Revision, settings, true)
+	case "opennava_studio_libraries":
+		backend, err := studioBackend()
+		if err != nil {
+			return nil, err
+		}
+		raw, err := json.Marshal(args)
+		if err != nil {
+			return nil, err
+		}
+		var change struct {
+			Revision  int
+			Libraries []StudioLibrary
+		}
+		if err = json.Unmarshal(raw, &change); err != nil {
+			return nil, err
+		}
+		return backend.applyLibraries(change.Revision, change.Libraries, true)
+	case "opennava_studio_get_draft", "opennava_studio_apply_edits":
+		backend, err := studioBackend()
+		if err != nil {
+			return nil, err
+		}
+		if name == "opennava_studio_get_draft" {
+			return backend.GetDraft()
+		}
+		raw, err := json.Marshal(args)
+		if err != nil {
+			return nil, err
+		}
+		var change struct {
+			Revision int
+			Items    []StudioItem
+			Menu     *[]StudioMenuEntry
+			Pages    *[]StudioPage
+		}
+		if err = json.Unmarshal(raw, &change); err != nil {
+			return nil, err
+		}
+		return backend.applyDocument(change.Revision, change.Items, change.Menu, change.Pages, true)
 	case "browser_page_monitors":
 		if a.pageMonitors == nil {
 			return nil, errors.New("Seitenüberwachung nicht verfügbar")

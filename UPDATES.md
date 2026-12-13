@@ -16,6 +16,16 @@ Der private Schlüssel verbleibt im Schlüsselbund dieses Macs. CI erhält keine
 privaten Schlüssel. Während der Testphase werden nur CI-Artefakte erzeugt; ein Push
 allein veröffentlicht weiterhin **kein** Update.
 
+## Version 1.4.0 · OpenNava Studio
+
+- **OpenNava Studio** öffnet sich direkt im Luna-Tab. Gib `luna:studio` oder `tele open` in die Adressleiste ein. NavaSettings zeigt beim Laden den Verbindungsstatus an.
+- **Dein TV-Startbildschirm** lässt sich in der Vorschau bearbeiten. Verschiebe Kacheln, ändere ihre Größe und ergänze Bilder, Widgets, eigene Seiten oder Mediatheken. Mit **Auf TV übernehmen** sendest du das Layout an den gekoppelten Fernseher.
+- **Verbindung und Entwürfe** bleiben unter deiner Kontrolle. Verbinde einen kompatiblen OpenNava-Fernseher im selben Heimnetz mit seiner IP-Adresse und dem sechsstelligen Code. Lokale Änderungen bleiben bei einem Konflikt erhalten, bis du das TV-Layout ausdrücklich auswählst. MCP-Schreibzugriff auf den Entwurf ist standardmäßig ausgeschaltet.
+
+Für den Layout-Editor muss die OpenNava-Version auf dem Fernseher die Luna-Kopplung unterstützen. Erneutes Koppeln kann das bisherige TV-Layout zurücksetzen. Dieses Update installiert ausschließlich Luna Browser.
+
+Windows bleibt **experimentell / instabil**.
+
 ## Version 1.3.7 · 18. November 2026
 
 - Die KI-Schnittstelle (MCP) kann jetzt in eingebettete Iframes sehen und sie bedienen, auch bei fremden Ursprüngen. `browser_page` `read` listet die Frames unter `frames`; mit `frame_id` lassen sich lesen, klicken, ausfüllen, auswählen und scrollen im jeweiligen Frame. Das hilft zum Beispiel bei Lernplattformen, die ihre Inhalte in einem Iframe laden. Passwortfelder bleiben wie bisher gesperrt. Unter Windows (experimentell) ist das noch nicht verfügbar.
